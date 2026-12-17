@@ -1,5 +1,5 @@
 ### Build stage
-FROM quay.io/keycloak/keycloak:26.8.2 AS builder
+FROM quay.io/keycloak/keycloak:26.8.3 AS builder
 
 ENV KC_FEATURES=scripts
 ENV KC_TRANSACTION_XA_ENABLED=false
@@ -23,7 +23,7 @@ RUN /opt/keycloak/bin/kc.sh build && \
     /opt/keycloak/bin/kc.sh show-config
 
 ### Run stage
-FROM quay.io/keycloak/keycloak:26.8.2
+FROM quay.io/keycloak/keycloak:26.8.3
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 
 # Mitigation for CVE-2026-114938: limit the JVM to AVX2.
